@@ -214,5 +214,8 @@
   }
 
   PW.registerView('overview', renderOverview);
-  document.addEventListener('DOMContentLoaded', function () { showView('overview'); });
+  document.addEventListener('DOMContentLoaded', function () {
+    var m = /[?&]view=([a-z]+)/.exec(global.location.search);
+    showView(m && renderers[m[1]] ? m[1] : 'overview');
+  });
 })(window);
