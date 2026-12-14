@@ -7,7 +7,7 @@
 
 ![个人工作台截图](https://image.thum.io/get/width/1440/crop/1400/wait/8/noanimate/https://cicibeijiguang-ai.github.io/personal-daily-workbench/?demo=1)
 
-一个安静的个人工作台：今日运势与农历、历史上的今天、日记与觉察、选题、待办、日历、「当我闲了」，以及简报与活动。浅色宋式美学——灰青底、近白卡片、细线边框、青瓷主色、一点朱砂印。
+一个安静的个人工作台：今日运势与农历、历史上的今天、日记与觉察、选题、待办、日历、「当我闲了」、每日有价值信息获取与学习、监控任务。浅色宋式美学——灰青底、近白卡片、细线边框、青瓷主色、一只戴蝴蝶结的小猫。
 
 A quiet personal workbench: daily fortune with the Chinese lunar calendar, on-this-day in history, diary & self-awareness journaling, writing topics, todos, calendar, a "when I'm idle" idea picker, and briefings & events. Light Song-dynasty aesthetic — pale grey-celadon, near-white cards, hairline borders, celadon accents, one vermilion seal.
 
@@ -29,7 +29,8 @@ Built especially for **NFP personalities** (ENFP / INFP) in MBTI terms: it catch
 - **待办** — 简单的待办清单。
 - **日历** — 月视图、点选日期看安排、增删改；过期安排自动清除。
 - **当我闲了** — 看/去/做三类闲暇清单，「随便挑一个」随机抽取（换一个不重复），完成/恢复。
-- **简报与活动** — 手动添加或 JSON 导入简报条目与活动（见下方说明）。
+- **每日有价值信息获取与学习** — 不是刷新闻，是每天学一点有价值的信息。每条标注**信息源与立场**（国际主流媒体 / 中国商业媒体 / 官方发布 / 智库研究，多源对照、同一议题并列不同立场）、拆出**逻辑思维链路**（A → B → C）、说明**对普通人意味着什么**；支持**批注**（引用原文 + 写下想法）与多轮**追问**。演示数据即「中国经济社会每日简报」的真实格式示例。原版由 AI 每天多源抓取生成，独立版手动添加或 JSON 导入。
+- **监控任务** — 对某个**话题的持续关注**，或对某个**行业的持续监控**：设定主题、关键词与关注频率，每次有新动态记一条，时间线自然长出来。示例：持续关注「湾区产品经理招聘」——岗位数量、方向与技能要求的变化一周一看；或行业监控「AI Agent 赛道」的融资与产品动向。原版由 AI 按频率自动抓取推送，独立版手动记录动态。
 
 ## 运行 How to run
 
@@ -52,7 +53,7 @@ All data lives in your browser's `localStorage` and never leaves your machine. U
 
 ## 与原版的区别 About the original
 
-这个项目源自一个在 [Muse](https://muse.ai) 里与 AI 一起打磨的个人工作台。原版中，简报与本地活动由 AI 每天自动抓取生成、日记有 AI 月度总结；独立开源版保留全部界面与本地功能，这两处改为手动/导入与本地统计。运势为传统文化参考，算法完全在本地计算（农历用浏览器内置的中国历，1900–2100 年准确）。
+这个项目源自一个在 [Muse](https://muse.ai) 里与 AI 一起打磨的个人工作台。原版中，每日信息简报与监控任务由 AI 自动抓取生成、日记有 AI 月度总结；独立开源版保留全部界面与本地功能，这些改为手动/导入与本地统计。运势为传统文化参考，算法完全在本地计算（农历用浏览器内置的中国历，1900–2100 年准确）。
 
 This project began as a personal workbench built with an AI assistant in Muse. In the original, briefings and local events are generated daily by AI and the journal gets an AI monthly summary; this standalone edition keeps the full UI and local features, with those two parts switched to manual/import and local statistics. The fortune card is a traditional-culture reference computed entirely locally.
 

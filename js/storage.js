@@ -4,7 +4,7 @@
   'use strict';
 
   var PREFIX = 'personal-workbench:';
-  var KEYS = ['profile', 'diary', 'topics', 'todos', 'events', 'leisure', 'briefings'];
+  var KEYS = ['profile', 'diary', 'topics', 'todos', 'events', 'leisure', 'briefings', 'monitors'];
 
   function load(key, fallback) {
     try {

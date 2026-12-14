@@ -25,7 +25,8 @@
     todos: store.load('todos', []),
     events: store.load('events', []),
     leisure: store.load('leisure', []),
-    briefings: store.load('briefings', [])
+    briefings: store.load('briefings', []),
+    monitors: store.load('monitors', [])
   };
   function persist(key) { store.save(key, state[key]); }
 

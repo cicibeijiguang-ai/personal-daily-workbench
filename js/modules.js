@@ -441,29 +441,58 @@
   }
   PW.registerView('leisure', renderLeisure);
 
-  /* ================= 简报与活动（手动版） ================= */
+  /* ============ 每日有价值信息获取与学习 ============
+     每条信息包含：信息本身、信息源与立场、逻辑思维链路（A → B → C）、
+     对普通人意味着什么；支持划线批注与多轮追问。
+     原版（Muse 版）由 AI 每天多源抓取生成；独立版手动添加或 JSON 导入。 */
+  function annotationHTML(b, a) {
+    return '<div class="annotation">' +
+      (a.quote ? '<div class="anno-quote">「' + esc(a.quote) + '」</div>' : '') +
+      '<div>' + esc(a.note) + '</div>' +
+      (a.replies || []).map(function (r) {
+        return '<div class="anno-reply">追问：' + esc(r) + '</div>';
+      }).join('') +
+      '<div class="anno-actions"><input placeholder="追问一句…" data-reply-input="' + b.id + ':' + a.id + '">' +
+      '<button class="ghost" data-reply="' + b.id + ':' + a.id + '">追问</button>' +
+      '<button class="link-btn danger" data-anno-del="' + b.id + ':' + a.id + '">删批注</button></div></div>';
+  }
+
   function renderBriefings() {
     var el = document.getElementById('view-briefings');
     var list = state.briefings.slice().sort(byNewest);
-    el.innerHTML = '<h1>简报与活动</h1>' +
-      '<div class="card"><p class="muted">原版（Muse 版）里，简报和本地活动由 AI 每天自动抓取生成；' +
-      '独立版保留阅读界面，内容改为手动添加或 JSON 导入。导入格式：' +
-      '<code>[{"title":"…","body":"…","date":"2026-01-01","link":"https://…"}]</code></p>' +
+    el.innerHTML = '<h1>每日有价值信息获取与学习</h1>' +
+      '<div class="card"><p class="muted">不是刷新闻，是每天学一点有价值的信息：每条都标注<b>信息源与立场</b>、' +
+      '拆出<b>逻辑思维链路</b>（A → B → C），并说明<b>对普通人意味着什么</b>；读到有想法的句子可以<b>批注</b>，' +
+      '不懂的可以<b>追问</b>。原版（Muse 版）由 AI 每天从国际媒体、商业媒体、官方发布与智库研究多源对照生成；' +
+      '独立版保留阅读与批注界面，内容手动添加或 JSON 导入。</p>' +
       '<div class="form-grid"><div><label>标题</label><input id="b-title"></div>' +
       '<div><label>日期</label><input id="b-date" type="date" value="' + todayKey() + '"></div>' +
-      '<div class="full"><label>内容</label><textarea id="b-body"></textarea></div>' +
-      '<div class="full"><label>链接（可空）</label><input id="b-link"></div></div>' +
+      '<div class="full"><label>信息内容</label><textarea id="b-body"></textarea></div>' +
+      '<div><label>信息源</label><input id="b-source" placeholder="如：财新 / Reuters / 官方发布"></div>' +
+      '<div><label>立场</label><input id="b-stance" placeholder="如：中国商业媒体 / 国际主流媒体"></div>' +
+      '<div class="full"><label>逻辑思维链路</label><input id="b-chain" placeholder="A → B → C"></div>' +
+      '<div class="full"><label>对普通人意味着什么</label><input id="b-impact"></div>' +
+      '<div class="full"><label>原文链接（可空）</label><input id="b-link"></div></div>' +
       '<p><button class="btn" id="b-add">添加一条</button> ' +
       '<label class="ghost file-label">导入 JSON<input type="file" id="b-import" accept="application/json" hidden></label></p></div>' +
       '<div class="card">' + (list.length ? list.map(function (b) {
         return '<div class="entry"><div class="entry-head"><span class="entry-title">' +
           esc(b.title) + '</span><span class="muted">' + esc(b.date || '') + '</span>' +
+          (b.source ? '<span class="tag">' + esc(b.source) + (b.stance ? ' · ' + esc(b.stance) : '') + '</span>' : '') +
           '<span class="entry-actions"><button class="link-btn danger" data-del="' + b.id +
           '">删除</button></span></div>' +
           (b.body ? '<div class="entry-body">' + esc(b.body) + '</div>' : '') +
+          (b.chain ? '<p class="chain">链条：' + esc(b.chain) + '</p>' : '') +
+          (b.impact ? '<p class="muted">对普通人意味着什么：' + esc(b.impact) + '</p>' : '') +
           (b.link ? '<p><a href="' + esc(b.link) + '" target="_blank" rel="noopener">原文链接 →</a></p>' : '') +
+          (b.annotations || []).map(function (a) { return annotationHTML(b, a); }).join('') +
+          '<div class="anno-actions"><input placeholder="批注：引用一句原文（可空）" data-quote-input="' + b.id + '">' +
+          '<input placeholder="写下你的批注或问题…" data-note-input="' + b.id + '">' +
+          '<button class="ghost" data-anno-add="' + b.id + '">批注这条</button></div>' +
           '</div>';
-      }).join('') : '<p class="empty">还没有简报条目，手动加一条或导入 JSON。</p>') + '</div>';
+      }).join('') : '<p class="empty">还没有信息条目，手动加一条或导入 JSON。</p>') + '</div>';
+
+    function find(id) { return state.briefings.filter(function (x) { return x.id === id; })[0]; }
 
     document.getElementById('b-add').addEventListener('click', function () {
       var title = document.getElementById('b-title').value.trim();
@@ -472,7 +501,12 @@
         id: uid(), title: title,
         date: document.getElementById('b-date').value,
         body: document.getElementById('b-body').value.trim(),
+        source: document.getElementById('b-source').value.trim(),
+        stance: document.getElementById('b-stance').value.trim(),
+        chain: document.getElementById('b-chain').value.trim(),
+        impact: document.getElementById('b-impact').value.trim(),
         link: document.getElementById('b-link').value.trim(),
+        annotations: [],
         createdAt: new Date().toISOString()
       });
       ui.persist('briefings');
@@ -490,6 +524,9 @@
               state.briefings.push({
                 id: uid(), title: String(it.title), body: String(it.body || ''),
                 date: String(it.date || todayKey()), link: String(it.link || ''),
+                source: String(it.source || ''), stance: String(it.stance || ''),
+                chain: String(it.chain || ''), impact: String(it.impact || ''),
+                annotations: Array.isArray(it.annotations) ? it.annotations : [],
                 createdAt: new Date().toISOString()
               });
             }
@@ -506,6 +543,111 @@
         renderBriefings();
       });
     });
+    el.querySelectorAll('[data-anno-add]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var item = find(b.dataset.annoAdd);
+        var note = el.querySelector('[data-note-input="' + b.dataset.annoAdd + '"]').value.trim();
+        var quote = el.querySelector('[data-quote-input="' + b.dataset.annoAdd + '"]').value.trim();
+        if (!item || !note) { alert('先写批注内容。'); return; }
+        item.annotations = item.annotations || [];
+        item.annotations.push({ id: uid(), quote: quote, note: note, replies: [] });
+        ui.persist('briefings');
+        renderBriefings();
+      });
+    });
+    el.querySelectorAll('[data-reply]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var parts = b.dataset.reply.split(':');
+        var item = find(parts[0]);
+        var input = el.querySelector('[data-reply-input="' + b.dataset.reply + '"]');
+        var text = input.value.trim();
+        if (!item || !text) return;
+        (item.annotations || []).forEach(function (a) {
+          if (a.id === parts[1]) { a.replies = a.replies || []; a.replies.push(text); }
+        });
+        ui.persist('briefings');
+        renderBriefings();
+      });
+    });
+    el.querySelectorAll('[data-anno-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var parts = b.dataset.annoDel.split(':');
+        var item = find(parts[0]);
+        if (item) item.annotations = (item.annotations || []).filter(function (a) { return a.id !== parts[1]; });
+        ui.persist('briefings');
+        renderBriefings();
+      });
+    });
   }
   PW.registerView('briefings', renderBriefings);
+
+  /* ============ 监控任务 ============
+     对某个话题的持续关注，或对某个行业的持续监控：
+     设定主题与关键词，定期记录新动态，重要变化一眼可见。
+     原版（Muse 版）由 AI 定时抓取更新；独立版手动记录动态。 */
+  function renderMonitors() {
+    var el = document.getElementById('view-monitors');
+    var list = state.monitors.slice().sort(byNewest);
+    el.innerHTML = '<h1>监控任务</h1>' +
+      '<div class="card"><p class="muted">有些事值得<b>持续关注</b>而不是看一次就忘：一个话题（比如某类岗位的招聘动向），' +
+      '或一个行业（比如某个赛道的融资与产品更新）。把主题、关键词和关注频率定下来，' +
+      '每次有新动态记一条，时间线自然长出来。原版（Muse 版）由 AI 按频率自动抓取并推送变化；独立版手动记录。</p>' +
+      '<div class="form-grid"><div><label>监控主题</label><input id="m-name" placeholder="如：湾区产品经理招聘"></div>' +
+      '<div><label>类型</label><select id="m-type"><option>话题关注</option><option>行业监控</option></select></div>' +
+      '<div><label>关键词</label><input id="m-keywords" placeholder="如：Product Manager, Bay Area, AI"></div>' +
+      '<div><label>关注频率</label><select id="m-freq"><option>每天</option><option>每周</option><option>每月</option></select></div>' +
+      '<div class="full"><label>为什么关注（可空）</label><input id="m-note"></div></div>' +
+      '<p><button class="btn" id="m-add">新建监控任务</button></p></div>' +
+      '<div class="card">' + (list.length ? list.map(function (m) {
+        return '<div class="entry"><div class="entry-head"><span class="entry-title">' + esc(m.name) + '</span>' +
+          '<span class="tag">' + esc(m.type) + '</span><span class="tag">' + esc(m.frequency) + '关注</span>' +
+          (m.keywords ? '<span class="muted">关键词：' + esc(m.keywords) + '</span>' : '') +
+          '<span class="entry-actions"><button class="link-btn danger" data-m-del="' + m.id + '">删除</button></span></div>' +
+          (m.note ? '<p class="muted">' + esc(m.note) + '</p>' : '') +
+          (m.updates || []).slice().sort(byNewest).map(function (u) {
+            return '<div class="monitor-update"><span class="muted">' + esc(u.date) + '</span> ' + esc(u.text) +
+              (u.link ? ' <a href="' + esc(u.link) + '" target="_blank" rel="noopener">来源 →</a>' : '') + '</div>';
+          }).join('') +
+          '<div class="anno-actions"><input placeholder="记录一条新动态…" data-update-input="' + m.id + '">' +
+          '<button class="ghost" data-update-add="' + m.id + '">记动态</button></div></div>';
+      }).join('') : '<p class="empty">还没有监控任务，新建一个你想持续关注的话题或行业。</p>') + '</div>';
+
+    document.getElementById('m-add').addEventListener('click', function () {
+      var name = document.getElementById('m-name').value.trim();
+      if (!name) { alert('先给监控任务一个主题。'); return; }
+      state.monitors.push({
+        id: uid(), name: name,
+        type: document.getElementById('m-type').value,
+        keywords: document.getElementById('m-keywords').value.trim(),
+        frequency: document.getElementById('m-freq').value,
+        note: document.getElementById('m-note').value.trim(),
+        updates: [], createdAt: new Date().toISOString()
+      });
+      ui.persist('monitors');
+      renderMonitors();
+    });
+    el.querySelectorAll('[data-m-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.monitors = state.monitors.filter(function (x) { return x.id !== b.dataset.mDel; });
+        ui.persist('monitors');
+        renderMonitors();
+      });
+    });
+    el.querySelectorAll('[data-update-add]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var input = el.querySelector('[data-update-input="' + b.dataset.updateAdd + '"]');
+        var text = input.value.trim();
+        if (!text) return;
+        state.monitors.forEach(function (m) {
+          if (m.id === b.dataset.updateAdd) {
+            m.updates = m.updates || [];
+            m.updates.push({ id: uid(), date: todayKey(), text: text, link: '', createdAt: new Date().toISOString() });
+          }
+        });
+        ui.persist('monitors');
+        renderMonitors();
+      });
+    });
+  }
+  PW.registerView('monitors', renderMonitors);
 })(window);

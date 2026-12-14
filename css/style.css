@@ -152,3 +152,11 @@ label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px
   .privacy-note { display: none; }
   .main { padding: 20px 16px 48px; }
 }
+.chain { background: #eef3ee; border-radius: 6px; padding: 8px 12px; font-size: 14px; }
+.annotation { background: #fdf6e3; border-left: 3px solid #d9a441; border-radius: 4px; padding: 10px 14px; margin: 10px 0; }
+.anno-quote { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+.anno-reply { margin: 6px 0 0 14px; padding-left: 10px; border-left: 2px solid var(--line); font-size: 14px; }
+.anno-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.anno-actions input { flex: 1; min-width: 160px; }
+.monitor-update { padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+.monitor-update:last-of-type { border-bottom: none; }
