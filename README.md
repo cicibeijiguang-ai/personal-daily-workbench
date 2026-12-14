@@ -8,6 +8,16 @@
 
 A quiet personal workbench: daily fortune with the Chinese lunar calendar, on-this-day in history, diary & self-awareness journaling, writing topics, todos, calendar, a "when I'm idle" idea picker, and briefings & events. Light Song-dynasty aesthetic — pale grey-celadon, near-white cards, hairline borders, celadon accents, one vermilion seal.
 
+## 适合谁 Who it's for
+
+这个工作台尤其适合 MBTI 里的 **NFP 型人格**（ENFP / INFP）：
+
+- **接得住闪烁的想法。** NFP 的脑子每天闪过海量信息，记下来的时候最怕被分类和细则打断——这里不用想归类，想到什么扔进对应的模块就行，分类本身就是 NFP 最常有灵感的几个类别：日记与觉察、选题、闲暇清单。
+- **补上执行力和长期意志力的短板。** 复盘和 review 是这个工作台的另一半：今日页的「复习」段落每天把一条旧记录具象化地摆在你面前，月度总结帮你回看一个月的所思所想。它们隔段时间提醒你，督促你开始第一步，或者坚持到最后一步。
+- **兼具美学。** 浅色宋式风格只是默认，你完全可以按自己的审美替换配色和字体——好用的东西，先要好看，才愿意天天打开。
+
+Built especially for **NFP personalities** (ENFP / INFP) in MBTI terms: it catches the flood of ideas flashing through your head each day without making you stop to categorize — the modules are simply the places NFP inspiration most often strikes. Built-in review (a daily resurfacing of past entries, a monthly summary) compensates for low follow-through and fading long-term willpower, nudging you to take the first step or see things to the last one. And it cares about aesthetics: the light Song-dynasty style is just the default — restyle it to your own taste.
+
 ## 功能 Features
 
 - **今日 Overview** — 公历 + 农历日期；「复习」段落：每天重温一条过去的日记/觉察，从最早一条开始，读完循环；历史上的今天（中文维基百科，离线有内置条目）；今日运势（填一次出生日期，按日主五行与当日干支计算：星级、推荐/避讳颜色、幸运数字/吉方/幸运物、宜忌、每日叮嘱，含「昨日复看」对照）；今日行程与待办概览。
