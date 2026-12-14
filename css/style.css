@@ -37,11 +37,7 @@ label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px
   border-right: 1px solid var(--line);
 }
 .brand { display: flex; gap: 12px; align-items: center; }
-.seal {
-  width: 40px; height: 40px; flex: none; display: grid; place-items: center;
-  background: var(--vermilion); color: #fff; font-family: var(--serif);
-  font-size: 20px; border-radius: 6px;
-}
+.mascot { flex: none; display: grid; place-items: center; }
 .brand-name { font-family: var(--serif); font-size: 19px; letter-spacing: .08em; }
 .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
 .nav { display: flex; flex-direction: column; gap: 4px; }
