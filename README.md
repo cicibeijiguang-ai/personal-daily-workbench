@@ -2,6 +2,8 @@
 
 **在线演示 Live demo: https://cicibeijiguang-ai.github.io/personal-daily-workbench/**
 
+![个人工作台截图](https://image.thum.io/get/width/1440/crop/1000/wait/8/noanimate/https://cicibeijiguang-ai.github.io/personal-daily-workbench/)
+
 一个安静的个人工作台：今日运势与农历、历史上的今天、日记与觉察、选题、待办、日历、「当我闲了」，以及简报与活动。浅色宋式美学——灰青底、近白卡片、细线边框、青瓷主色、一点朱砂印。
 
 A quiet personal workbench: daily fortune with the Chinese lunar calendar, on-this-day in history, diary & self-awareness journaling, writing topics, todos, calendar, a "when I'm idle" idea picker, and briefings & events. Light Song-dynasty aesthetic — pale grey-celadon, near-white cards, hairline borders, celadon accents, one vermilion seal.
