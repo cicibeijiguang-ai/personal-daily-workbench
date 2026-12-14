@@ -1,8 +1,11 @@
 # 个人工作台 · Personal Workbench
 
-**在线演示 Live demo: https://cicibeijiguang-ai.github.io/personal-daily-workbench/**
+> 为 NFP 人格做的安静工作台：接住每天闪烁的想法，复盘推你执行。
+> A quiet personal workbench for NFP minds — capture flashing ideas without categorizing, let daily review push you to follow through.
 
-![个人工作台截图](https://image.thum.io/get/width/1440/crop/1000/wait/8/noanimate/https://cicibeijiguang-ai.github.io/personal-daily-workbench/)
+**在线演示 Live demo: https://cicibeijiguang-ai.github.io/personal-daily-workbench/?demo=1**（带虚拟示例数据，打开即见全部模块；去掉 `?demo=1` 是空白版，数据只存在你自己浏览器里）
+
+![个人工作台截图](https://image.thum.io/get/width/1440/crop/1400/wait/8/noanimate/https://cicibeijiguang-ai.github.io/personal-daily-workbench/?demo=1)
 
 一个安静的个人工作台：今日运势与农历、历史上的今天、日记与觉察、选题、待办、日历、「当我闲了」，以及简报与活动。浅色宋式美学——灰青底、近白卡片、细线边框、青瓷主色、一点朱砂印。
 
@@ -68,3 +71,9 @@ node tests/test.js
 ## 协议 License
 
 [MIT](LICENSE)
+
+---
+
+如果这个工作台对你有用，欢迎点一个 ⭐ Star 让更多 NFP 朋友看到；也欢迎开 issue 聊聊你的 MBTI 和使用感受，下一版加什么听你们的。
+
+If this workbench helps you, a ⭐ Star helps more NFP friends find it. Issues about your MBTI type and experience are very welcome.
