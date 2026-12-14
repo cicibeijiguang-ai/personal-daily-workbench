@@ -13,6 +13,10 @@ A quiet personal workbench: daily fortune with the Chinese lunar calendar, on-th
 
 ## 适合谁 Who it's for
 
+**定位：简单、单纯。** 没有复杂的功能，没有花里胡哨的按钮。它的核心只有一个：为 NFP 人脑子里海量的想法，提供一个系统的承载地。想法闪过时随手放进来，不用分类、不用整理；它们被安静地收好，之后再由复盘把它们一个个带回你面前。
+
+**Positioning: simple and pure.** No complex features, no flashy buttons. It has one core purpose: a systematic home for the flood of ideas in an NFP mind. Drop ideas in as they flash by — no categorizing, no organizing. They are kept quietly, and review brings them back to you one by one.
+
 这个工作台尤其适合 MBTI 里的 **NFP 型人格**（ENFP / INFP）：
 
 - **接得住闪烁的想法。** NFP 的脑子每天闪过海量信息，记下来的时候最怕被分类和细则打断——这里不用想归类，想到什么扔进对应的模块就行，分类本身就是 NFP 最常有灵感的几个类别：日记与觉察、选题、闲暇清单。
