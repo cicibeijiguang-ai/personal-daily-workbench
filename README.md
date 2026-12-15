@@ -17,6 +17,10 @@ A quiet personal workbench: daily fortune with the Chinese lunar calendar, on-th
 
 **Positioning: simple and pure.** No complex features, no flashy buttons. It has one core purpose: a systematic home for the flood of ideas in an NFP mind. Drop ideas in as they flash by — no categorizing, no organizing. They are kept quietly, and review brings them back to you one by one.
 
+**它补的是思维框架的最后一环。** 很多人的思考方式是：命名问题 → 区分可控与不可控 → 给可控项配机制 → 落档。但框架产出的是计划，计划到行动之间需要外部结构托着——这个工作台就是那个结构：想法有地方落，待办保持少而简洁，复盘定期把旧结论带回来复看。建它这个动作本身，就是在给自己的框架补最后一环。
+
+**It completes the last mile of a thinking framework.** Many people think in four steps: name the problem, separate the controllable from the uncontrollable, design a mechanism for what you can control, and file it away. But a framework produces plans, and plans need external structure to become action — this workbench is that structure: ideas have a home, todos stay few and simple, and review periodically brings old conclusions back for a second look. Building it is itself completing the last mile of one's own framework.
+
 这个工作台尤其适合 MBTI 里的 **NFP 型人格**（ENFP / INFP）：
 
 - **接得住闪烁的想法。** NFP 的脑子每天闪过海量信息，记下来的时候最怕被分类和细则打断——这里不用想归类，想到什么扔进对应的模块就行，分类本身就是 NFP 最常有灵感的几个类别：日记与觉察、选题、闲暇清单。
