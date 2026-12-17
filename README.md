@@ -5,9 +5,11 @@
 
 **在线演示 Live demo: https://cicibeijiguang-ai.github.io/personal-daily-workbench/?demo=1**（带虚拟示例数据，打开即见全部模块；去掉 `?demo=1` 是空白版，数据只存在你自己浏览器里）
 
-![个人工作台截图](https://image.thum.io/get/width/1440/crop/1400/wait/8/noanimate/https://cicibeijiguang-ai.github.io/personal-daily-workbench/?demo=1)
+![工作台今日页实拍：运势、Done list 打卡矩阵与每日简报](workbench-today.png)
 
-一个安静的个人工作台：今日运势与农历、历史上的今天、日记与觉察、选题、待办、日历、「当我闲了」、每日有价值信息获取与学习、监控任务。浅色宋式美学——灰青底、近白卡片、细线边框、青瓷主色、一只戴蝴蝶结的小猫。
+> 上图是作者**实际使用中**的工作台今日页（关键信息已打码）：顶部宋画横幅之下，一屏里同时放着今日运势与幸运色、Done list 三个月打卡矩阵、今日行程与 ToDo、每日重温一条旧日记的「复习」、历史上的今天，以及当天由 AI 生成的每日简报。演示版是同一套界面的虚拟数据版本。
+
+一个安静的个人工作台：今日运势与农历、北交点每日指引、历史上的今天、日记与觉察（含大议题的「情绪拆解」）、Done list 长期目标打卡、输出选题集、待办、日历、「当我闲了」、每日有价值信息获取与学习、监控任务。浅色宋式美学——灰青底、近白卡片、细线边框、青瓷主色。
 
 A quiet personal workbench: daily fortune with the Chinese lunar calendar, on-this-day in history, diary & self-awareness journaling, writing topics, todos, calendar, a "when I'm idle" idea picker, and briefings & events. Light Song-dynasty aesthetic — pale grey-celadon, near-white cards, hairline borders, celadon accents, one vermilion seal.
 
@@ -31,9 +33,10 @@ Built especially for **NFP personalities** (ENFP / INFP) in MBTI terms: it catch
 
 ## 功能 Features
 
-- **今日 Overview** — 公历 + 农历日期；「复习」段落：每天重温一条过去的日记/觉察，从最早一条开始，读完循环；历史上的今天（中文维基百科，离线有内置条目）；今日运势（填一次出生日期，按日主五行与当日干支计算：星级、推荐/避讳颜色、幸运数字/吉方/幸运物、宜忌、每日叮嘱，含「昨日复看」对照）；今日行程与待办概览。
-- **日记与觉察** — 六种类型（日记/工作感悟/心情/观后感/自我观察/自我总结）、心情标签多选、按类型筛选、本月统计小结。
-- **选题** — 写作选题收集：标题、备注、链接、状态。
+- **今日 Overview** — 公历 + 农历日期；「复习」段落：每天重温一条过去的日记/觉察，从最早一条开始，读完循环；历史上的今天（中文维基百科，离线有内置条目）；今日运势（填一次出生日期，按日主五行与当日干支计算：星级、推荐/避讳颜色、幸运数字/吉方/幸运物、宜忌、每日叮嘱，含「昨日复看」对照）；原版另有按本命北交点给出的每日指引（一条提醒 + 一个小练习）；今日行程与待办概览；Done list 在今日页是一条安静的打卡带。
+- **Done list** — 不是又一个任务清单，而是「已经在坚持的事」：多个约三个月的长期目标（健身、学英语……），一行一个目标、整月日期一字排开的打卡矩阵，任意日期可补打；下方是历史与复盘。
+- **日记与觉察** — 六种类型（日记/工作感悟/心情/观后感/自我观察/自我总结）、心情标签多选、按类型筛选、本月统计小结。页面顶部另有「情绪拆解」：给那些大而反复的议题（焦虑、关系、人生方向）单独落档——命名 → 分类 → 机制 → 落档 → 复看，落档后 1 个月、3 个月各提醒复看一次。
+- **输出选题集** — 写作选题收集：按方法论 / AI / 职场 / 个人成长分类，标题、备注、链接、图片。
 - **待办** — 简单的待办清单。
 - **日历** — 月视图、点选日期看安排、增删改；过期安排自动清除。
 - **当我闲了** — 看/去/做三类闲暇清单，「随便挑一个」随机抽取（换一个不重复），完成/恢复。
@@ -67,7 +70,9 @@ This project began as a personal workbench built with an AI assistant in Muse. I
 
 ## 截图 Screenshots
 
-<!-- TODO: add screenshots -->
+作者实际使用中的工作台长截图（关键信息已打码；演示版为同一界面的虚拟数据）：
+
+![工作台完整长截图](workbench-full.png)
 
 ## 测试 Tests
 
